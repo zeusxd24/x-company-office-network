@@ -5,7 +5,25 @@ hostname X-RT-01
 enable secret 5 $1$mERr$4dpRATIgxQacPVK0CfNV4/
 !
 !
+ip dhcp excluded-address 10.10.20.1 10.10.20.199
+ip dhcp excluded-address 10.10.20.221 10.10.20.254
+ip dhcp excluded-address 10.10.30.1 10.10.30.199
+ip dhcp excluded-address 10.10.30.221 10.10.30.254
+ip dhcp excluded-address 10.10.50.1 10.10.50.199
+ip dhcp excluded-address 10.10.50.221 10.10.50.254
 !
+ip dhcp pool STAFF
+ network 10.10.20.0 255.255.255.0
+ default-router 10.10.20.1
+ dns-server 10.10.20.15
+ip dhcp pool GUEST
+ network 10.10.30.0 255.255.255.0
+ default-router 10.10.30.1
+ dns-server 203.0.113.2
+ip dhcp pool STAFF-WIFI
+ network 10.10.50.0 255.255.255.0
+ default-router 10.10.50.1
+ dns-server 10.10.20.15
 !
 !
 !
