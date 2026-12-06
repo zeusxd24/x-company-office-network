@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/35948819/README.md)
 # X Company Office Network
 
 A small-office network designed, built, secured and verified in **Cisco Packet Tracer**.
