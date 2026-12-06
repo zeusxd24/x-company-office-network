@@ -1,9 +1,19 @@
+version 15.0
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+service password-encryption
+!
 hostname X-SW-01
 !
 enable secret 5 $1$mERr$4dpRATIgxQacPVK0CfNV4/
 !
 !
 !
+ip ssh version 2
+no ip domain-lookup
+ip domain-name x.local
+!
+username admin secret 5 $1$mERr$4dpRATIgxQacPVK0CfNV4/
 !
 !
 !
@@ -14,61 +24,125 @@ interface FastEthernet0/1
  description X-PC-01
  switchport access vlan 20
  switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security violation restrict 
+ switchport port-security mac-address sticky 00E0.A3CA.2041
+ spanning-tree portfast
+ spanning-tree bpduguard enable
 !
 interface FastEthernet0/2
  description X-PC-02
  switchport access vlan 20
  switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security violation restrict 
+ switchport port-security mac-address sticky 000B.BE08.855B
+ spanning-tree portfast
+ spanning-tree bpduguard enable
 !
 interface FastEthernet0/3
  description X-PC-03
  switchport access vlan 20
  switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security violation restrict 
+ switchport port-security mac-address sticky 000B.BE04.1EC0
+ spanning-tree portfast
+ spanning-tree bpduguard enable
 !
 interface FastEthernet0/4
  description X-PC-04
  switchport access vlan 20
  switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security violation restrict 
+ switchport port-security mac-address sticky 00D0.5878.5143
+ spanning-tree portfast
+ spanning-tree bpduguard enable
 !
 interface FastEthernet0/5
  description X-PC-05
  switchport access vlan 20
  switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security violation restrict 
+ switchport port-security mac-address sticky 0000.0C0E.0A7E
+ spanning-tree portfast
+ spanning-tree bpduguard enable
 !
 interface FastEthernet0/6
  description X-PC-06
  switchport access vlan 20
  switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security violation restrict 
+ switchport port-security mac-address sticky 0001.97A8.7472
+ spanning-tree portfast
+ spanning-tree bpduguard enable
 !
 interface FastEthernet0/7
  description X-PC-07
  switchport access vlan 20
  switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security violation restrict 
+ switchport port-security mac-address sticky 00D0.BA37.9217
+ spanning-tree portfast
+ spanning-tree bpduguard enable
 !
 interface FastEthernet0/8
  description X-PRNT-01
  switchport access vlan 20
  switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security violation restrict 
+ switchport port-security mac-address sticky 0005.5EA4.C593
+ spanning-tree portfast
+ spanning-tree bpduguard enable
 !
 interface FastEthernet0/9
  description X-SRV-01
  switchport access vlan 20
  switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security violation restrict 
+ switchport port-security mac-address sticky 0001.C7A6.A912
+ spanning-tree portfast
+ spanning-tree bpduguard enable
 !
 interface FastEthernet0/10
  description X-CAM-01
  switchport access vlan 40
  switchport mode access
+ switchport port-security
+ switchport port-security mac-address sticky 
+ switchport port-security violation restrict 
+ switchport port-security mac-address sticky 0001.64E6.9726
+ spanning-tree portfast
+ spanning-tree bpduguard enable
 !
 interface FastEthernet0/11
  description X-AP-01
  switchport access vlan 50
  switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
 !
 interface FastEthernet0/12
  description X-AP-02
  switchport access vlan 30
  switchport mode access
+ spanning-tree portfast
+ spanning-tree bpduguard enable
 !
 interface FastEthernet0/13
  description UNUSED
@@ -172,18 +246,18 @@ line con 0
  password 7 08701E1D5D
  logging synchronous
  login
- exec-timeout 5 0
+ exec-timeout 0 0
 !
 line vty 0 4
  exec-timeout 5 0
- password 7 08701E1D5D
  logging synchronous
- login
+ login local
+ transport input ssh
 line vty 5 15
  exec-timeout 5 0
- password 7 08701E1D5D
  logging synchronous
- login
+ login local
+ transport input ssh
 !
 !
 !
