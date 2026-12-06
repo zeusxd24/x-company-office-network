@@ -610,3 +610,4 @@ x-company-office-network/
 1. Open `topology/x-office-network.pkt` in Cisco Packet Tracer.
 2. Compare device behaviour with the verification table above, or re-run the tests from the staff, guest and camera devices.
 3. Review the saved configurations in `configs/`.
+
